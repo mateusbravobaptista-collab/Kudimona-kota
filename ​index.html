@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kudimona Kota</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ecrã de Login / Registo -->
+  <section id="auth-screen" class="auth-wrapper">
+    <div class="auth-card">
+      <h1 class="brand-big">Kudimona Kota</h1>
+      <p class="auth-sub">Liga-te, partilha e promove os teus negócios.</p>
+
+      <div id="box-login">
+        <input type="email" id="login-email" placeholder="Teu e-mail" />
+        <input type="password" id="login-senha" placeholder="Tua senha" />
+        <button id="btn-entrar" class="btn-primary full">Entrar</button>
+        <p class="switch-auth">Ainda não tens conta? <a href="#" id="link-ir-registo">Criar conta</a></p>
+      </div>
+
+      <div id="box-registo" class="hidden">
+        <input type="text" id="reg-nome" placeholder="Teu nome ou nome da loja" />
+        <input type="email" id="reg-email" placeholder="Teu e-mail" />
+        <input type="password" id="reg-senha" placeholder="Cria uma senha (mín. 6 caracteres)" />
+        <button id="btn-registar" class="btn-primary full">Criar Conta</button>
+        <p class="switch-auth">Já tens conta? <a href="#" id="link-ir-login">Entrar</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplicação Principal (Feed estilo Facebook) -->
+  <div id="app-screen" class="hidden">
+    <header class="navbar">
+      <div class="nav-left">
+        <h1 class="brand">Kudimona Kota</h1>
+      </div>
+      <nav class="nav-center">
+        <button class="nav-btn active" data-filtro="todos">Feed</button>
+        <button class="nav-btn" data-filtro="anuncio">Anúncios</button>
+      </nav>
+      <div class="nav-right">
+        <button id="btn-admin" class="admin-badge hidden">Admin</button>
+        <button id="btn-sair" class="logout-btn">Sair</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Painel Exclusivo do Administrador -->
+      <section id="painel-admin" class="card admin-panel hidden">
+        <div class="admin-header">
+          <h2>Supervisão — Kudimona Kota</h2>
+          <button id="btn-fechar-admin" class="btn-small">Fechar</button>
+        </div>
+        <p id="admin-stats" class="stats-text">A carregar estatísticas...</p>
+        <div id="admin-users-list" class="admin-users"></div>
+      </section>
+
+      <!-- Caixa de Nova Publicação -->
+      <section class="card create-post">
+        <p id="saudacao-user" class="user-greeting"></p>
+        <textarea id="post-texto" rows="2" placeholder="No que estás a pensar ou o que queres vender hoje?"></textarea>
+        <input type="url" id="post-video-url" class="video-input" placeholder="Link de vídeo opcional (ex: YouTube ou .mp4)" />
+        <div class="post-actions">
+          <label class="media-btn">
+            📷 Foto
+            <input type="file" id="post-foto" accept="image/*" hidden />
+          </label>
+          <span id="nome-arquivo" class="file-name"></span>
+          <button id="btn-publicar" class="btn-primary">Publicar</button>
+        </div>
+      </section>
+
+      <!-- Feed de Publicações -->
+      <section id="feed"></section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
